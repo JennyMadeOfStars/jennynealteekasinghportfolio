@@ -4,9 +4,6 @@ import {
   Fraunces,
   Moon_Dance,
 } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import "./globals.css";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -54,6 +51,10 @@ export const viewport = {
 // Runs before paint so a saved sun/moon choice doesn't flash.
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='sun'||t==='moon')document.documentElement.dataset.theme=t}catch(e){}`;
 
+// Root layout shared by the public site and the Keystatic admin (Step 2).
+// It holds only <html>, <body>, fonts, metadata and the theme script.
+// The site's header, footer and styles live in (site)/layout.js so the
+// admin doesn't inherit them.
 export default function RootLayout({ children }) {
   return (
     <html
@@ -65,14 +66,7 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

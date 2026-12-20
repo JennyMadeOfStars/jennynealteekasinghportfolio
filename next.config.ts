@@ -8,7 +8,9 @@ const isDev = process.env.NODE_ENV === "development";
 const nextConfig: NextConfig = {
   output: isDev ? undefined : "export",
   images: { unoptimized: true }, // next/image has no optimizer on a static host
-  trailingSlash: true, // /about/ -> out/about/index.html, cleanest on Pages
+  // /about/ -> out/about/index.html, cleanest on Cloudflare. Production only,
+  // so the Keystatic admin's API calls aren't redirected in dev.
+  trailingSlash: !isDev,
   // Files named *.dev.js(x) exist only in `npm run dev` (used for the
   // Keystatic admin in Step 2), so they never reach the static build.
   // This project is JavaScript, so js/jsx must stay in the list.
