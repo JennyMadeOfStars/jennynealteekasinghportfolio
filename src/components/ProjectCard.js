@@ -23,13 +23,18 @@ export default function ProjectCard({ project, headingLevel = "h3", imageHeight 
     return <div className="project-card" style={style}>{body}</div>;
   }
   const external = project.href.startsWith("http");
-  return external ? (
-    <a className="project-card" style={style} href={project.href}>
+  // return external ? (
+  //   <a className="project-card" style={style} href={project.href}>
+  //     {body}
+  //   </a>
+  // ) : (
+  //   <Link className="project-card" style={style} href={project.href}>
+  //     {body}
+  //   </Link>
+  // );
+  return (
+    <div className="project-card" style={style}>
       {body}
-    </a>
-  ) : (
-    <Link className="project-card" style={style} href={project.href}>
-      {body}
-    </Link>
+    </div>
   );
 }
