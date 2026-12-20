@@ -364,3 +364,9 @@ node_modules
 
 # idea files
 .idea/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+.wrangler/

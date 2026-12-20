@@ -1,11 +1,10 @@
 {
-  // Cloudflare Worker that serves the built React site as static files.
-  // When the Next.js redesign is ready, change "directory" to "./out".
+  // Cloudflare Worker that serves the Next.js static export (npm run build -> ./out).
   "name": "jennynt",
   "compatibility_date": "2026-12-18",
   "assets": {
-    "directory": "./build",
-    // React Router (BrowserRouter): send unknown paths like /resume to index.html
-    "not_found_handling": "single-page-application"
+    "directory": "./out",
+    // Next.js writes a real 404.html, so serve it for unknown paths.
+    "not_found_handling": "404-page"
   }
 }

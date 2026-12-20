@@ -1,0 +1,9 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Static export: `npm run build` writes the whole site to ./out,
+  // which wrangler.jsonc serves on Cloudflare.
+  output: "export",
+  images: { unoptimized: true },
+};
+
+export default nextConfig;
