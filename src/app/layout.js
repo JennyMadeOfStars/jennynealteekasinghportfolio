@@ -36,11 +36,15 @@ export const metadata = {
   },
   description:
     "Jenny Neal-Teekasingh designs and builds websites: React and Next.js front ends, Sitecore, Contentful, Drupal and WordPress, Node.js back ends, and the DevOps that keeps them running.",
+  // The preview card when a link is shared (Slack, iMessage, Facebook, LinkedIn).
+  // Image URLs become https://jennynt.com/..., so previews show once the domain points at Cloudflare.
   openGraph: {
     type: "website",
     siteName: "Jenny Neal-Teekasingh",
-    images: ["/assets/images/jenny-neal-teekasingh.jpg"],
+    url: "/",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Jenny Neal-Teekasingh, front-end, CMS, Node.js and DevOps developer" }],
   },
+  twitter: { card: "summary_large_image" },
   icons: { icon: "/favicon.ico" },
 };
 
